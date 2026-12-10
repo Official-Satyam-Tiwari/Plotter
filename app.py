@@ -5,7 +5,6 @@ import matplotlib.pyplot as plt
 import seaborn as sns
 from sklearn.metrics import r2_score
 
-st.set_option('deprecation.showPyplotGlobalUse', False)
 nav = st.sidebar.radio("Navigation",["Single Plotter","Multiple Plotter","Conversion to CSV","Coming Soon","About Us"],index=0)
 
 if nav=="Single Plotter":
@@ -29,7 +28,7 @@ if nav=="Single Plotter":
 		plt.xlabel(x_label)
 		plt.ylabel(y_label)
 		plt.title(title)
-		st.pyplot()
+		st.pyplot(plt.gcf())
 	except:
 		pass
 	if st.checkbox("Apply LSF:",value=False):
@@ -48,7 +47,7 @@ if nav=="Single Plotter":
 			plt.legend()
 			st.success(f"Slope = {m} & Intercept = {c}")
 			plt.show()
-			st.pyplot()
+			st.pyplot(plt.gcf())
 			st.info(f"\nEquation of Fitted Line : y = {m:.2f} x + {c:.2f}\n\nR-Squared Error = {r_squared}")
 			plt.savefig("myplot.png",bbox_inches="tight")
 			with open("myplot.png", "rb") as file:
